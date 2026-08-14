@@ -1,0 +1,6 @@
+{
+  "name": "أمانك | SecureCheck",
+  "description": "A complete, production-quality cybersecurity awareness and personal security assessment web application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
