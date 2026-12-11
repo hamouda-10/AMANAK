@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #06b6d4;
+  --color-primary-dark: #0891b2;
+  --color-success: #39ff14;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+}
+
+@layer base {
+  :root {
+    --neon-cyan: #00f2ff;
+    --neon-green: #39ff14;
+    --bg-base: #f8fafc;
+    --text-base: #0f172a;
+    --glass: rgba(255, 255, 255, 0.7);
+    --border: rgba(0, 0, 0, 0.1);
+    --mesh-1: #e0f2fe;
+    --mesh-2: #bae6fd;
+    --grid-pattern: rgba(6, 182, 212, 0.1);
+  }
+
+  body {
+    @apply antialiased transition-colors duration-300;
+    background-color: var(--bg-base);
+    color: var(--text-base);
+  }
+}
+
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-600;
+}
+
+.cyber-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--bg-base);
+  transition: background-color 0.3s ease;
+}
+
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 20% 35%, var(--mesh-1) 0%, transparent 40%), radial-gradient(circle at 80% 65%, var(--mesh-2) 0%, transparent 40%);
+  opacity: 0.6;
+  transition: background-image 0.3s ease;
+}
+
+.grid-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--grid-pattern) 1px, transparent 1px), linear-gradient(90deg, var(--grid-pattern) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transition: background-image 0.3s ease;
+}
+
+.neon-glow-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
+/* ---- Brand layer: portfolio palette (warm dark + gold) ---- */
+:root {
+  --color-cyan-50: #FBF6E7;
+  --color-cyan-100: #F7ECD0;
+  --color-cyan-200: #F2E0AE;
+  --color-cyan-300: #EBD08A;
+  --color-cyan-400: #F7D060;
+  --color-cyan-500: #DAA520;
+  --color-cyan-600: #BD8C2D;
+  --color-cyan-700: #A67C24;
+  --color-cyan-800: #8A6620;
+  --color-cyan-900: #6B4F19;
+  --color-blue-500: #DAA520;
+  --color-blue-600: #BD8C2D;
+  --color-blue-700: #A67C24;
+  --color-sky-500: #DAA520;
+  --color-sky-600: #BD8C2D;
+
+  --bg-base: #FAF7F0;
+  --text-base: #1A1712;
+  --glass: rgba(255, 255, 255, 0.84);
+  --border: rgba(189, 140, 45, 0.26);
+  --mesh-1: #FBF3DC;
+  --mesh-2: #F5E9CC;
+  --grid-pattern: rgba(218, 165, 32, 0.10);
+}
+
+
+html.dark {
+  --bg-base: #101014;
+  --text-base: #FAF7F0;
+  --glass: rgba(22, 22, 28, 0.86);
+  --border: rgba(218, 165, 32, 0.22);
+  --mesh-1: #1b1710;
+  --mesh-2: #14110c;
+  --grid-pattern: rgba(218, 165, 32, 0.07);
+}
+
+body { line-height: 1.75; }
+
+html[lang="ar"] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+
+.glass-card { border-radius: 1.15rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10); }
+
+.brand-mark { display: flex; align-items: center; gap: 0.6rem; }
+.brand-name { font-weight: 800; letter-spacing: 0; line-height: 1.2; }
+.brand-sub { font-weight: 400; font-size: 0.8rem; color: #BD8C2D; letter-spacing: 0.02em; }
+
+/* Force the dark brand surface and fold the decorative chip colours into gold */
+html.dark {
+  --bg-base: #101014;
+  --text-base: #FAF7F0;
+  --glass: rgba(22, 22, 28, 0.88);
+  --border: rgba(218, 165, 32, 0.22);
+  --mesh-1: #1b1710;
+  --mesh-2: #14110c;
+  --grid-pattern: rgba(218, 165, 32, 0.06);
+
+  --color-purple-100: #2a2113;
+  --color-purple-500: #DAA520;
+  --color-purple-600: #E0B24A;
+  --color-indigo-100: #2a2113;
+  --color-indigo-500: #DAA520;
+  --color-indigo-600: #E0B24A;
+  --color-pink-100: #2a2113;
+  --color-pink-500: #DAA520;
+  --color-pink-600: #E0B24A;
+  --color-rose-100: #2a2113;
+  --color-rose-500: #DAA520;
+  --color-rose-600: #E0B24A;
+  --color-blue-100: #2a2113;
+  --color-blue-500: #DAA520;
+  --color-blue-600: #E0B24A;
+  --color-sky-100: #2a2113;
+  --color-sky-500: #DAA520;
+  --color-sky-600: #E0B24A;
+  --color-teal-100: #2a2113;
+  --color-teal-500: #DAA520;
+  --color-teal-600: #E0B24A;
+  --color-orange-100: #2a2113;
+  --color-orange-500: #DAA520;
+  --color-orange-600: #E0B24A;
+  --color-emerald-100: #2a2113;
+  --color-emerald-500: #DAA520;
+  --color-emerald-600: #E0B24A;
+  --color-green-100: #2a2113;
+  --color-green-600: #7FBF7F;
+  --color-cyan-100: #2a2113;
+}
+
+html.dark body { background-color: #101014; color: #FAF7F0; }
+
+html.dark .glass-card,
+html.dark .glass-panel {
+  background: rgba(22, 22, 28, 0.9);
+  border-color: rgba(218, 165, 32, 0.22);
+}
+
+html.dark .grid-pattern { opacity: 0.5; }
+html.dark .bg-mesh { opacity: 0.35; }
+
+/* Icon chips: one gold treatment across the app */
+html.dark .glass-card [class*="rounded-xl"][class*="bg-"] {
+  background-color: rgba(218, 165, 32, 0.12) !important;
+  border: 1px solid rgba(218, 165, 32, 0.22);
+}
+html.dark .glass-card [class*="rounded-xl"][class*="bg-"] svg {
+  color: #E9C766 !important;
+}
+
+/* Explicit dark-surface text roles: no inherited dark ink */
+html.dark body { color: #FAF7F0; }
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5 { color: #FAF7F0; }
+html.dark p { color: #D1CBC0; }
+html.dark .text-slate-900, html.dark .text-slate-800, html.dark .text-slate-700,
+html.dark .text-black { color: #FAF7F0 !important; }
+html.dark .text-slate-600, html.dark .text-slate-500 { color: #D1CBC0 !important; }
+html.dark .text-slate-400 { color: #A39C90 !important; }
+html.dark .text-cyan-600, html.dark .text-cyan-400, html.dark .text-cyan-500 { color: #E9C766 !important; }
+html.dark .text-green-600, html.dark .text-green-400 { color: #8FD694 !important; }
+html.dark .text-red-600, html.dark .text-red-400 { color: #F28B82 !important; }
+html.dark .text-yellow-600, html.dark .text-yellow-400 { color: #F2CC60 !important; }
+html.dark .glass-card, html.dark .glass-panel { color: #FAF7F0; }
+html.dark input, html.dark textarea, html.dark select { color: #FAF7F0; }
+html.dark input::placeholder, html.dark textarea::placeholder { color: #8C8578; }
+html.dark .grid-pattern { opacity: 0.45; }
